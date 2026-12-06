@@ -1,0 +1,54 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AuthProvider, useAuth } from './lib/auth'
+import Landing from './landing/Landing'
+import AuthPage from './auth/AuthPage'
+import AppShell from './app/AppShell'
+import Onboarding from './app/Onboarding'
+import Dashboard from './app/pages/Dashboard'
+import QBank from './app/practice/QBank'
+import Runner from './app/practice/Runner'
+import Tutor from './app/tutor/Tutor'
+import Mistakes from './app/pages/Mistakes'
+import Writing from './app/pages/Writing'
+import Settings from './app/pages/Settings'
+import Soon from './app/pages/Soon'
+import { UpMark } from './app/components/Gauge'
+
+function RequireAuth({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth()
+  if (loading) return <div className="min-h-dvh grid place-items-center"><UpMark size={48} thinking /></div>
+  return user ? <>{children}</> : <Navigate to="/signin" replace />
+}
+
+function GuestOnly({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth()
+  return user ? <Navigate to="/app" replace /> : <>{children}</>
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/signin" element={<GuestOnly><AuthPage mode="signin" /></GuestOnly>} />
+          <Route path="/signup" element={<GuestOnly><AuthPage mode="signup" /></GuestOnly>} />
+          <Route path="/app/welcome" element={<RequireAuth><Onboarding /></RequireAuth>} />
+          <Route path="/app" element={<AppShell />}>
+            <Route index element={<Dashboard />} />
+            <Route path="practice" element={<QBank />} />
+            <Route path="practice/run" element={<Runner />} />
+            <Route path="tutor" element={<Tutor />} />
+            <Route path="writing" element={<Writing />} />
+            <Route path="mistakes" element={<Mistakes />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="tests" element={<Soon title="Mock tests" text="Full Reading mocks: 3 passages, 40 questions, 60 minutes, split screen and a bottom navigator, just like the computer-delivered test." />} />
+            <Route path="listening" element={<Soon title="Listening" text="Play-once recordings with exam timing, a preview and two-minute review." />} />
+            <Route path="speaking" element={<Soon title="Speaking Lab" text="Shadow native speakers line by line, record yourself and compare. Speaking scoring comes next." />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}
