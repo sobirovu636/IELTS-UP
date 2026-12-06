@@ -13,7 +13,7 @@ const NAV = [
   { to: '/app/writing', label: 'Writing', icon: PenLine },
   { to: '/app/mistakes', label: 'Mistakes', icon: TriangleAlert },
   { to: '/app/tests', label: 'Tests', icon: Timer },
-  { to: '/app/listening', label: 'Listening', icon: Headphones, soon: true },
+  { to: '/app/listening', label: 'Listening', icon: Headphones },
   { to: '/app/speaking', label: 'Speaking', icon: Mic },
   { to: '/app/settings', label: 'Settings', icon: Settings },
 ]
@@ -51,7 +51,6 @@ function Shell() {
             }
           >
             <n.icon className="size-5" /> {n.label}
-            {n.soon && <span className="ml-auto chip bg-surface-2 text-muted text-[10px]">Soon</span>}
           </NavLink>
         ))}
         <div className="mt-auto text-xs text-muted px-3">Bands are estimates.</div>
@@ -101,7 +100,6 @@ function Shell() {
                   <NavLink key={n.to} to={n.to} onClick={() => setMore(false)} className="panel flex flex-col items-center gap-1.5 py-4 text-sm font-semibold relative">
                     <n.icon className="size-6 text-brand" />
                     {n.label}
-                    {n.soon && <span className="absolute top-1.5 right-1.5 chip bg-zest text-plum text-[9px] px-1.5 py-0">Soon</span>}
                   </NavLink>
                 ))}
               </div>

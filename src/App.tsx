@@ -14,9 +14,9 @@ import Tutor from './app/tutor/Tutor'
 import Mistakes from './app/pages/Mistakes'
 import Writing from './app/pages/Writing'
 import Settings from './app/pages/Settings'
-import Soon from './app/pages/Soon'
 import Tests from './app/tests/Tests'
 import ReadingTest from './app/tests/ReadingTest'
+import ListeningTest from './app/tests/ListeningTest'
 import Speaking from './app/pages/Speaking'
 import { UpMark } from './app/components/Gauge'
 
@@ -55,7 +55,8 @@ export default function App() {
             <Route path="settings" element={<Settings />} />
             <Route path="tests" element={<Tests />} />
             <Route path="tests/reading/run" element={<ReadingTest />} />
-            <Route path="listening" element={<Soon title="Listening" text="Play-once recordings with exam timing, a preview and two-minute review." />} />
+            <Route path="tests/listening/run" element={<ListeningTest />} />
+            <Route path="listening" element={<Navigate to="/app/tests?tab=listening" replace />} />
             <Route path="speaking" element={<Speaking />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

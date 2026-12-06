@@ -62,9 +62,9 @@ const FEATURES = [
   { icon: BookOpenCheck, title: 'Reading by question type', text: 'TFNG, matching headings, gap-fills and more. Every answer comes with the exact sentence that proves it.' },
   { icon: Bot, title: 'An AI tutor on every question', text: `Stuck? Ask ${BRAND.tutor}. It sees the question you are on and explains it in English, Uzbek or Russian.` },
   { icon: PenLine, title: 'Essay checker', text: 'Band estimates for all four Writing criteria, your top fixes, and one paragraph rewritten at band 8.' },
-  { icon: Timer, title: 'Full mock tests', text: 'Timed, split-screen, flags and a bottom navigator: just like the computer-delivered test.', soon: true },
-  { icon: Headphones, title: 'Listening practice', text: 'Play-once recordings with real exam timing and review.', soon: true },
-  { icon: Mic, title: 'Speaking Lab', text: 'Shadow native speakers line by line, record yourself and compare.', soon: true },
+  { icon: Timer, title: 'Full mock tests', text: 'Timed, split-screen, flags and a bottom navigator: just like the computer-delivered test.' },
+  { icon: Headphones, title: 'Listening practice', text: 'Play-once recordings with real exam timing and review.' },
+  { icon: Mic, title: 'Speaking Lab', text: 'Shadow native speakers line by line, record yourself and compare.' },
 ]
 
 const FAQ = [
@@ -147,7 +147,6 @@ export default function Landing() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {FEATURES.map((f) => (
             <div key={f.title} className="panel p-5 relative">
-              {f.soon && <span className="chip bg-zest text-plum absolute top-4 right-4">Opening soon</span>}
               <div className="size-11 rounded-xl bg-brand-soft text-brand grid place-items-center mb-4">
                 <f.icon className="size-5" />
               </div>

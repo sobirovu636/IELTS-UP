@@ -15,20 +15,41 @@ function pickVoice(accent: Accent): SpeechSynthesisVoice | undefined {
 
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window
 
-export function speak(text: string, accent: Accent, rate = 1, onEnd?: () => void) {
+// Keep a reference so Chrome doesn't garbage-collect the utterance (which drops onend).
+let current: SpeechSynthesisUtterance | null = null
+let watchdog: ReturnType<typeof setTimeout> | undefined
+
+export function speak(text: string, accent: Accent, rate = 1, onEnd?: () => void, pitch = 1) {
   if (!ttsSupported()) return onEnd?.()
   window.speechSynthesis.cancel()
+  clearTimeout(watchdog)
   const u = new SpeechSynthesisUtterance(text)
   u.lang = accent
   u.rate = rate
+  u.pitch = pitch
   const v = pickVoice(accent)
   if (v) u.voice = v
-  u.onend = () => onEnd?.()
-  u.onerror = () => onEnd?.()
+  let done = false
+  const finish = () => {
+    if (done || current !== u) return
+    done = true
+    clearTimeout(watchdog)
+    onEnd?.()
+  }
+  u.onend = finish
+  u.onerror = finish
+  current = u
   window.speechSynthesis.speak(u)
+  // Fallback if the browser never fires onend: ~2.5 words/sec, generous margin.
+  const words = text.split(/\s+/).length
+  watchdog = setTimeout(finish, ((words / 2.5) / rate) * 1000 * 1.8 + 4000)
 }
 
-export const stopSpeaking = () => ttsSupported() && window.speechSynthesis.cancel()
+export const stopSpeaking = () => {
+  current = null
+  clearTimeout(watchdog)
+  if (ttsSupported()) window.speechSynthesis.cancel()
+}
 
 // Voices load asynchronously in Chrome.
 export function useVoicesReady() {

@@ -8,7 +8,9 @@ for (const entry of mockIndex) {
   if (m.questions.length !== entry.questions) console.error(`${entry.id}: index says ${entry.questions} questions, file has ${m.questions.length}`), process.exitCode = 1
   for (const q of m.questions) {
     const p = m.passages?.find((x) => x.id === q.passage)
-    bank.push({ ...q, id: `${entry.id}/${q.id}`, passage: p ? p.paragraphs.map((x) => x.text).join('\n') : (m.transcript || '') })
+    const part = m.parts?.find((x) => x.id === q.passage)
+    const text = p ? p.paragraphs.map((x) => x.text).join('\n') : part ? part.script.map((x) => x.text).join('\n') : ''
+    bank.push({ ...q, id: `${entry.id}/${q.id}`, passage: text, spoken: !!part })
   }
 }
 const TYPES = ['tfng', 'ynng', 'mcq', 'headings', 'completion', 'short']
@@ -35,7 +37,8 @@ for (const q of bank) {
     for (const a of q.answer) {
       if (words(a) > q.wordLimit) e(`answer "${a}" is over the word limit`)
       const core = a.replace(/kilometers|km/, 'kilometres').replace(/LEDs/, 'LED').replace('%', '')
-      if (!q.passage.toLowerCase().includes(core.toLowerCase().split(' ')[0])) e(`answer "${a}" not found in passage`)
+      // Spoken answers (listening) may be written as numerals, so only check reading text.
+      if (!q.spoken && !q.passage.toLowerCase().includes(core.toLowerCase().split(' ')[0])) e(`answer "${a}" not found in passage`)
     }
   }
 }

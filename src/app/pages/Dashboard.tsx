@@ -15,9 +15,11 @@ export function useBands() {
   const writing = writingAttempts.length ? roundBand(writingAttempts.reduce((s, a) => s + a.band, 0) / writingAttempts.length) : null
   const sp = progress.attempts.filter((a) => a.skill === 'speaking').slice(-3)
   const speaking = sp.length ? roundBand(sp.reduce((s, a) => s + a.band, 0) / sp.length) : null
-  const known = [reading, writing, speaking].filter((b): b is number => b != null)
+  const ls = [...progress.attempts].reverse().find((a) => a.skill === 'listening')
+  const listening = ls ? ls.band : null
+  const known = [reading, listening, writing, speaking].filter((b): b is number => b != null)
   const overall = known.length ? roundBand(known.reduce((a, b) => a + b, 0) / known.length) : null
-  return { reading, writing, listening: null as number | null, speaking, overall }
+  return { reading, writing, listening, speaking, overall }
 }
 
 function greeting() {
@@ -91,7 +93,7 @@ export default function Dashboard() {
           <div key={k} className="panel p-4">
             <div className="text-sm text-muted font-semibold">{k}</div>
             <div className="num text-3xl font-bold mt-1">{fmtBand(v)}</div>
-            <div className="text-xs text-muted mt-0.5">{v == null ? (k === 'Listening' ? 'Opening soon' : 'No estimate yet') : 'estimate'}</div>
+            <div className="text-xs text-muted mt-0.5">{v == null ? 'No estimate yet' : 'estimate'}</div>
           </div>
         ))}
       </section>

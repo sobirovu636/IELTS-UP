@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BookOpen, Clock, FileText, Headphones, PenLine, Timer, X, ShieldCheck, Lightbulb } from 'lucide-react'
 import { useStore } from '../../lib/store'
@@ -30,7 +30,10 @@ export default function Tests() {
   const list = useMockIndex()
   const { progress } = useStore()
   const nav = useNavigate()
-  const [tab, setTab] = useState<Tab>('reading')
+  const [params] = useSearchParams()
+  const qTab = params.get('tab') as Tab | null
+  const [tab, setTab] = useState<Tab>(qTab && ['reading', 'listening', 'writing'].includes(qTab) ? qTab : 'reading')
+  useEffect(() => { if (qTab && ['reading', 'listening', 'writing'].includes(qTab)) setTab(qTab) }, [qTab])
   const [picked, setPicked] = useState<MockEntry | null>(null)
 
   const items = (list || []).filter((m) => m.skill === tab)
