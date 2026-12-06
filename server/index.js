@@ -193,7 +193,7 @@ ${String(essay).slice(0, 12000)}`
   res.end()
 })
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, name: BRAND.name, time: new Date().toISOString() }))
+app.get('/api/health', (_req, res) => res.json({ ok: true, name: BRAND.name, storage: kv.mode(), ai: !!process.env.GEMINI_API_KEY, time: new Date().toISOString() }))
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }))
 
 // ---------- Static app ----------

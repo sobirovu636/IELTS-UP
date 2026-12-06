@@ -22,6 +22,8 @@ export async function init() {
 
 const file = (key) => path.join(dir, encodeURIComponent(key) + '.json')
 
+export const mode = () => (pool ? 'postgres' : 'files')
+
 export async function get(key) {
   if (pool) {
     const r = await pool.query('select value from kv where key = $1', [key])
