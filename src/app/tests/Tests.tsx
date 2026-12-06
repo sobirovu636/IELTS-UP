@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Clock, FileText, Headphones, PenLine, Timer, X, ShieldCheck, Lightbulb } from 'lucide-react'
+import { ArrowRight, BookOpen, Clock, Headphones, PenLine, Timer, X, ShieldCheck, Lightbulb } from 'lucide-react'
 import { useStore } from '../../lib/store'
 import { fmtBand } from '../../lib/ielts'
 import { PageHeader } from '../AppShell'
+import { getFull, nextStep } from '../../lib/fulltest'
 
 export interface MockEntry {
   id: string
-  skill: 'reading' | 'listening'
+  skill: 'reading' | 'listening' | 'writing'
   title: string
   passages: number
   questions: number
+  tasks?: number
   minutes: number
   status: string
 }
@@ -35,6 +37,8 @@ export default function Tests() {
   const [tab, setTab] = useState<Tab>(qTab && ['reading', 'listening', 'writing'].includes(qTab) ? qTab : 'reading')
   useEffect(() => { if (qTab && ['reading', 'listening', 'writing'].includes(qTab)) setTab(qTab) }, [qTab])
   const [picked, setPicked] = useState<MockEntry | null>(null)
+  const [full] = useState(() => getFull())
+  const fullNext = nextStep(full)
 
   const items = (list || []).filter((m) => m.skill === tab)
   const lastFor = (id: string) => [...progress.attempts].reverse().find((a) => a.label === id)
@@ -49,6 +53,15 @@ export default function Tests() {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-5 sm:py-8">
       <PageHeader title="Tests" sub="Full, timed practice tests that look and feel like the computer-delivered IELTS." />
+
+      <Link to="/app/tests/full" className="scope-dark bg-plum rounded-3xl p-5 sm:p-6 mb-6 flex items-center gap-4 hover:ring-2 hover:ring-glow transition">
+        <span className="size-12 rounded-2xl bg-zest text-plum grid place-items-center shrink-0"><Timer className="size-6" /></span>
+        <span className="flex-1 min-w-0">
+          <span className="display text-white font-bold text-xl block">{full ? (fullNext ? 'Continue your full test' : 'Your full test result') : 'Full practice test'}</span>
+          <span className="text-white/75 text-sm block">{full && fullNext ? `Next: ${fullNext.label}` : 'Listening, Reading and Writing back to back, about 2 h 30 min, with an overall band.'}</span>
+        </span>
+        <ArrowRight className="size-5 text-zest shrink-0" />
+      </Link>
       <div className="flex gap-1.5 mb-5" role="tablist">
         {([
           ['reading', 'Reading', BookOpen],
@@ -61,21 +74,7 @@ export default function Tests() {
         ))}
       </div>
 
-      {tab === 'writing' ? (
-        <div className="grid sm:grid-cols-2 gap-3">
-          {[
-            ['Writing Task 1', 'Describe a chart in 150+ words. 20 minutes.'],
-            ['Writing Task 2', 'Write an essay of 250+ words. 40 minutes.'],
-          ].map(([t, d]) => (
-            <Link key={t} to="/app/writing" className="panel p-5 hover:border-ultraviolet/50 transition">
-              <FileText className="size-6 text-brand" />
-              <div className="display font-bold text-lg mt-3">{t}</div>
-              <p className="text-muted text-sm mt-1">{d}</p>
-              <p className="text-brand font-semibold text-sm mt-3">Open the essay checker →</p>
-            </Link>
-          ))}
-        </div>
-      ) : !list ? (
+      {!list ? (
         <div className="panel h-40 animate-pulse" />
       ) : !items.length ? (
         <div className="panel p-8 text-center text-muted">No {tab} tests yet.</div>
@@ -95,7 +94,7 @@ export default function Tests() {
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted mt-2">
                   {m.passages > 0 && <span>{m.passages} {m.skill === 'listening' ? 'parts' : 'passages'}</span>}
-                  <span>{m.questions} questions</span>
+                  {m.tasks ? <span>{m.tasks} tasks</span> : <span>{m.questions} questions</span>}
                   <span className="flex items-center gap-1"><Clock className="size-3.5" /> {m.minutes} min</span>
                 </div>
                 <p className="text-brand font-semibold text-sm mt-4">Start test →</p>
@@ -121,7 +120,7 @@ export default function Tests() {
                 <span className="display font-bold text-xl">{picked.title}</span>
                 <button className="btn-ghost min-h-10 px-2.5" onClick={() => setPicked(null)} aria-label="Close"><X className="size-5" /></button>
               </div>
-              <p className="text-muted text-sm mb-4">{picked.questions} questions · {picked.minutes} minutes</p>
+              <p className="text-muted text-sm mb-4">{picked.tasks ? `${picked.tasks} tasks` : `${picked.questions} questions`} · {picked.minutes} minutes</p>
               <div className="grid gap-2">
                 <button className="panel p-4 text-left hover:border-ultraviolet transition flex gap-3" onClick={() => nav(`/app/tests/${picked.skill}/run?id=${picked.id}&mode=exam`)}>
                   <ShieldCheck className="size-6 text-brand shrink-0" />

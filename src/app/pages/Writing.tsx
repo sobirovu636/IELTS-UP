@@ -6,6 +6,7 @@ import { markActive, today, useStore } from '../../lib/store'
 import { wordCount } from '../../lib/ielts'
 import { UpMark } from '../components/Gauge'
 import { PageHeader } from '../AppShell'
+import { BarChart, chartText, type ChartData } from '../components/BarChart'
 
 const TASK2 = [
   'Some people believe that university education should be free for everyone. Others think students should pay for their own studies. Discuss both views and give your own opinion.',
@@ -13,45 +14,8 @@ const TASK2 = [
   'Some say that the best way to reduce traffic in cities is to make public transport free. To what extent do you agree or disagree?',
 ]
 
-const CHART = { title: 'Share of trips by transport mode in a city, 2004 and 2024 (%)', rows: [['Car', 52, 38], ['Bus', 21, 24], ['Metro', 12, 22], ['Bicycle', 4, 9], ['Walking', 11, 7]] as [string, number, number][] }
+const CHART: ChartData = { title: 'Share of trips by transport mode in a city, 2004 and 2024', series: ['2004', '2024'], unit: '%', rows: [['Car', 52, 38], ['Bus', 21, 24], ['Metro', 12, 22], ['Bicycle', 4, 9], ['Walking', 11, 7]] }
 const TASK1_PROMPT = `The bar chart below shows the percentage of trips made by different modes of transport in one city in 2004 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.`
-
-function Chart() {
-  const W = 360, H = 200, pad = 34, bw = 18
-  const max = 60
-  const step = (W - pad - 10) / CHART.rows.length
-  return (
-    <figure className="panel p-3 mt-3">
-      <figcaption className="text-xs font-semibold text-center mb-1">{CHART.title}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H + 30}`} className="w-full h-auto" role="img" aria-label={CHART.rows.map(([m, a, b]) => `${m}: ${a}% in 2004, ${b}% in 2024`).join('; ')}>
-        {[0, 20, 40, 60].map((v) => {
-          const y = H - (v / max) * (H - 10)
-          return (
-            <g key={v}>
-              <line x1={pad} x2={W - 4} y1={y} y2={y} stroke="var(--color-line)" />
-              <text x={pad - 6} y={y + 4} textAnchor="end" fontSize="10" fill="var(--color-muted)">{v}</text>
-            </g>
-          )
-        })}
-        {CHART.rows.map(([m, a, b], i) => {
-          const x = pad + 10 + i * step
-          const ha = (a / max) * (H - 10), hb = (b / max) * (H - 10)
-          return (
-            <g key={m}>
-              <rect x={x} y={H - ha} width={bw} height={ha} fill="#A594FF" rx="3" />
-              <rect x={x + bw + 3} y={H - hb} width={bw} height={hb} fill="#5B3DF5" rx="3" />
-              <text x={x + bw + 1} y={H + 16} textAnchor="middle" fontSize="10" fill="var(--color-ink)">{m}</text>
-            </g>
-          )
-        })}
-      </svg>
-      <div className="flex justify-center gap-4 text-xs">
-        <span className="flex items-center gap-1.5"><span className="size-3 rounded-sm bg-glow" /> 2004</span>
-        <span className="flex items-center gap-1.5"><span className="size-3 rounded-sm bg-ultraviolet" /> 2024</span>
-      </div>
-    </figure>
-  )
-}
 
 export default function Writing() {
   const { update } = useStore()
@@ -81,8 +45,7 @@ export default function Writing() {
     ctrl.current = new AbortController()
     let out = ''
     try {
-      const chartText = task === 1 ? `\nChart data: ${CHART.rows.map(([m, a, b]) => `${m} ${a}% (2004) → ${b}% (2024)`).join('; ')}` : ''
-      await streamText('/api/essay', { task, prompt: prompt + chartText, essay }, (t) => {
+      await streamText('/api/essay', { task, prompt: prompt + (task === 1 ? chartText(CHART) : ''), essay }, (t) => {
         out += t
         setResult(out)
       }, ctrl.current.signal)
@@ -126,7 +89,7 @@ export default function Writing() {
                 </button>
               )}
             </div>
-            {task === 1 && <Chart />}
+            {task === 1 && <BarChart data={CHART} />}
           </div>
           <textarea
             className="input min-h-[320px] py-3 leading-relaxed"

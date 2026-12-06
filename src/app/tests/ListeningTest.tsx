@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import { Check, Clock, Headphones, Pause, Play, RotateCcw, X, FileText } from 'lucide-react'
+import { ArrowRight, Check, Clock, Headphones, Pause, Play, RotateCcw, X, FileText } from 'lucide-react'
 import { markActive, today, useStore } from '../../lib/store'
 import { fmtBand, isCorrect, rawToBand, wordCount } from '../../lib/ielts'
+import { setFullBand } from '../../lib/fulltest'
 import { speak, stopSpeaking, ttsSupported, useVoicesReady, type Accent } from '../../lib/speech'
 import type { Question } from '../../lib/types'
 import { choicesFor } from '../components/Question'
@@ -22,6 +23,7 @@ export default function ListeningTest() {
   const [sp] = useSearchParams()
   const id = sp.get('id') || ''
   const mode = sp.get('mode') === 'practice' ? 'practice' : 'exam'
+  const full = sp.get('full') === '1'
   const nav = useNavigate()
   const { update } = useStore()
   useVoicesReady()
@@ -106,6 +108,7 @@ export default function ListeningTest() {
     // Scale to a 40-question test for the band estimate.
     const band = rawToBand(Math.round((raw / mock.questions.length) * 40), 'listening')
     setResult({ raw, band })
+    if (full) setFullBand('listening', band)
     setStage('done')
     update((p) =>
       markActive({
@@ -207,7 +210,7 @@ export default function ListeningTest() {
                 <div className="num text-plum text-4xl font-bold">{fmtBand(result.band)}</div>
               </div>
             </div>
-            <p className="text-white/70 text-sm mt-4">Scaled from {mock.questions.length} questions to the 40-question band table. A rough estimate.</p>
+            {mock.questions.length !== 40 && <p className="text-white/70 text-sm mt-4">Scaled from {mock.questions.length} questions to the 40-question band table. A rough estimate.</p>}
           </div>
         </div>
         <div className="mx-auto max-w-3xl px-4 sm:px-5 py-6 grid gap-6">
@@ -222,7 +225,11 @@ export default function ListeningTest() {
             </section>
           ))}
           <div className="flex gap-2">
-            <button className="btn-primary" onClick={() => nav(0)}><RotateCcw className="size-4" /> Try again</button>
+            {full ? (
+              <Link to="/app/tests/full" className="btn-primary">Continue the full test <ArrowRight className="size-4" /></Link>
+            ) : (
+              <button className="btn-primary" onClick={() => nav(0)}><RotateCcw className="size-4" /> Try again</button>
+            )}
             <Link to="/app" className="btn-line">Dashboard</Link>
           </div>
         </div>
@@ -233,7 +240,7 @@ export default function ListeningTest() {
   return (
     <div className="min-h-dvh flex flex-col bg-bg">
       <header className="sticky top-0 z-20 flex items-center gap-2 px-3 sm:px-4 h-14 border-b border-line bg-surface">
-        <button className="btn-ghost min-h-10 px-2.5" onClick={() => { playToken.current++; stopSpeaking(); nav('/app/tests') }} aria-label="Leave test"><X className="size-5" /></button>
+        <button className="btn-ghost min-h-10 px-2.5" onClick={() => { playToken.current++; stopSpeaking(); nav(full ? '/app/tests/full' : '/app/tests') }} aria-label="Leave test"><X className="size-5" /></button>
         <div className="min-w-0">
           <div className="font-bold text-sm truncate">{mock.title}</div>
           <div className="text-xs text-muted">{mode === 'exam' ? 'Exam mode · audio plays once' : 'Practice mode'}</div>

@@ -17,6 +17,8 @@ import Settings from './app/pages/Settings'
 import Tests from './app/tests/Tests'
 import ReadingTest from './app/tests/ReadingTest'
 import ListeningTest from './app/tests/ListeningTest'
+import WritingTest from './app/tests/WritingTest'
+import FullTest from './app/tests/FullTest'
 import Speaking from './app/pages/Speaking'
 import { UpMark } from './app/components/Gauge'
 
@@ -56,6 +58,8 @@ export default function App() {
             <Route path="tests" element={<Tests />} />
             <Route path="tests/reading/run" element={<ReadingTest />} />
             <Route path="tests/listening/run" element={<ListeningTest />} />
+            <Route path="tests/writing/run" element={<WritingTest />} />
+            <Route path="tests/full" element={<FullTest />} />
             <Route path="listening" element={<Navigate to="/app/tests?tab=listening" replace />} />
             <Route path="speaking" element={<Speaking />} />
           </Route>

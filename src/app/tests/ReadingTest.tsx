@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import { Check, ChevronLeft, ChevronRight, Flag, X, Clock, RotateCcw } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, X, Clock, RotateCcw } from 'lucide-react'
 import { useAuth } from '../../lib/auth'
 import { markActive, today, useStore } from '../../lib/store'
 import { fmtBand, isCorrect, rawToBand, wordCount } from '../../lib/ielts'
+import { setFullBand } from '../../lib/fulltest'
 import type { Question } from '../../lib/types'
 import { choicesFor } from '../components/Question'
 
@@ -49,6 +50,7 @@ export default function ReadingTest() {
   const [sp] = useSearchParams()
   const id = sp.get('id') || ''
   const mode = sp.get('mode') === 'practice' ? 'practice' : 'exam'
+  const full = sp.get('full') === '1'
   const nav = useNavigate()
   const { user } = useAuth()
   const { update } = useStore()
@@ -116,6 +118,7 @@ export default function ReadingTest() {
     const raw = mock.questions.filter((x) => isCorrect(asQuestion(x), answers[x.id] || '')).length
     const band = rawToBand(raw, user?.profile?.module === 'general' ? 'general' : 'academic')
     setResult({ raw, band })
+    if (full) setFullBand('reading', band)
     setConfirm(false)
     localStorage.removeItem(key)
     const minutes = Math.min(mock.minutes, (mock.minutes * 60_000 - Math.max(0, endsAt - Date.now())) / 60_000)
@@ -215,7 +218,8 @@ export default function ReadingTest() {
           ))}
           {rq && rp && <div className="sr-only" aria-live="polite">Reviewing question {mock.questions.indexOf(rq) + 1}</div>}
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={() => nav('/app/practice/run?filter=incorrect')}><RotateCcw className="size-4" /> Practise similar questions</button>
+            {full && <Link to="/app/tests/full" className="btn-zest">Continue the full test <ArrowRight className="size-4" /></Link>}
+            <button className={full ? 'btn-line' : 'btn-primary'} onClick={() => nav('/app/practice/run?filter=incorrect')}><RotateCcw className="size-4" /> Practise similar questions</button>
             <Link to="/app" className="btn-line">Back to dashboard</Link>
           </div>
         </div>
@@ -321,7 +325,7 @@ export default function ReadingTest() {
   return (
     <div className="h-dvh flex flex-col bg-bg">
       <header className="flex items-center gap-2 px-3 sm:px-4 h-14 border-b border-line bg-surface shrink-0">
-        <button className="btn-ghost min-h-10 px-2.5" onClick={() => nav('/app/tests')} aria-label="Leave test (progress is saved)"><X className="size-5" /></button>
+        <button className="btn-ghost min-h-10 px-2.5" onClick={() => nav(full ? '/app/tests/full' : '/app/tests')} aria-label="Leave test (progress is saved)"><X className="size-5" /></button>
         <div className="min-w-0">
           <div className="font-bold text-sm truncate">{mock.title}</div>
           <div className="text-xs text-muted">{mode === 'exam' ? 'Exam mode' : 'Practice mode'} · {answered}/40 answered</div>

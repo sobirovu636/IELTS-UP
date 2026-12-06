@@ -1,7 +1,7 @@
 // Browser speech helpers: text-to-speech, recording, and speech recognition.
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export type Accent = 'en-GB' | 'en-US'
+export type Accent = 'en-GB' | 'en-US' | 'en-AU'
 
 function pickVoice(accent: Accent): SpeechSynthesisVoice | undefined {
   const voices = window.speechSynthesis?.getVoices() || []
@@ -9,6 +9,7 @@ function pickVoice(accent: Accent): SpeechSynthesisVoice | undefined {
   return (
     exact.find((v) => /natural|neural|google|samantha|daniel|serena|aria|libby|sonia|jenny|guy/i.test(v.name)) ||
     exact[0] ||
+    voices.find((v) => v.lang.replace('_', '-') === 'en-GB') ||
     voices.find((v) => v.lang.startsWith('en'))
   )
 }
