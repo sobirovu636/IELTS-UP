@@ -17,6 +17,7 @@ import Settings from './app/pages/Settings'
 import Soon from './app/pages/Soon'
 import Tests from './app/tests/Tests'
 import ReadingTest from './app/tests/ReadingTest'
+import Speaking from './app/pages/Speaking'
 import { UpMark } from './app/components/Gauge'
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -55,7 +56,7 @@ export default function App() {
             <Route path="tests" element={<Tests />} />
             <Route path="tests/reading/run" element={<ReadingTest />} />
             <Route path="listening" element={<Soon title="Listening" text="Play-once recordings with exam timing, a preview and two-minute review." />} />
-            <Route path="speaking" element={<Soon title="Speaking Lab" text="Shadow native speakers line by line, record yourself and compare. Speaking scoring comes next." />} />
+            <Route path="speaking" element={<Speaking />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

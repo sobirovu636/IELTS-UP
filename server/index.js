@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import * as kv from './kv.js'
-import { streamReply, TUTOR_PROMPT, ESSAY_PROMPT } from './ai.js'
+import { streamReply, TUTOR_PROMPT, ESSAY_PROMPT, SPEAKING_PROMPT } from './ai.js'
 import { BRAND } from '../shared/brand.js'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -190,6 +190,24 @@ ${String(essay).slice(0, 12000)}`
   res.on('close', () => !res.writableFinished && ctrl.abort())
   streamHeaders(res)
   await streamReply(ESSAY_PROMPT, [{ role: 'user', content: user }], (t) => res.write(t), ctrl.signal)
+  res.end()
+})
+
+app.post('/api/speaking', auth, limit(15, 60_000), async (req, res) => {
+  const { part, question, transcript, seconds } = req.body
+  const words = String(transcript || '').trim().split(/\s+/).filter(Boolean).length
+  if (words < 8) return res.status(400).json({ error: 'I could not hear enough. Try speaking for longer.' })
+  const wpm = seconds > 0 ? Math.round((words / Number(seconds)) * 60) : null
+  const user = `IELTS Speaking Part ${[1, 2, 3].includes(Number(part)) ? part : 1}.
+Question: ${String(question || '').slice(0, 1500)}
+Speaking time: ${Math.round(Number(seconds) || 0)} s, ${words} words${wpm ? `, about ${wpm} words per minute` : ''}.
+
+TRANSCRIPT:
+${String(transcript).slice(0, 8000)}`
+  const ctrl = new AbortController()
+  res.on('close', () => !res.writableFinished && ctrl.abort())
+  streamHeaders(res)
+  await streamReply(SPEAKING_PROMPT, [{ role: 'user', content: user }], (t) => res.write(t), ctrl.signal)
   res.end()
 })
 

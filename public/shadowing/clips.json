@@ -1,0 +1,31 @@
+[
+ {"id":"s1","title":"Introducing yourself","level":"Easy","topic":"Part 1","lines":[
+  "Hi, my name is Aziz, and I'm from Tashkent, the capital of Uzbekistan.",
+  "At the moment I'm a second-year student, studying economics at university.",
+  "In my free time, I really enjoy playing football with my friends.",
+  "I've also recently started learning to cook, which has been a lot of fun.",
+  "I'm taking the IELTS because I'd like to do a master's degree abroad."
+ ]},
+ {"id":"s2","title":"Describing your hometown","level":"Easy","topic":"Part 1","lines":[
+  "My hometown is a fairly small city in the east of the country.",
+  "It's surrounded by mountains, so the air is fresh and the views are amazing.",
+  "What I like most about it is how friendly and welcoming people are.",
+  "However, there aren't many job opportunities for young people.",
+  "That's why a lot of my friends have moved to bigger cities."
+ ]},
+ {"id":"s3","title":"A book that influenced you","level":"Medium","topic":"Part 2","lines":[
+  "I'd like to talk about a book that had a real impact on me.",
+  "It's a novel I first read when I was about fifteen years old.",
+  "The story follows a young woman who leaves her village to become a doctor.",
+  "What struck me most was how she never gave up, despite every obstacle.",
+  "Looking back, I think it was the reason I started taking my studies seriously.",
+  "Even now, whenever things get difficult, I remember her determination."
+ ]},
+ {"id":"s4","title":"Technology and education","level":"Hard","topic":"Part 3","lines":[
+  "I'd say technology has transformed the way young people learn.",
+  "On the one hand, students now have access to an enormous amount of information.",
+  "On the other hand, it's easy to get distracted by social media and games.",
+  "Personally, I believe the key is teaching students how to use these tools wisely.",
+  "In the long run, I suspect the role of the teacher will become even more important, not less."
+ ]}
+]

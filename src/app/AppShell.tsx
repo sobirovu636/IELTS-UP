@@ -14,7 +14,7 @@ const NAV = [
   { to: '/app/mistakes', label: 'Mistakes', icon: TriangleAlert },
   { to: '/app/tests', label: 'Tests', icon: Timer },
   { to: '/app/listening', label: 'Listening', icon: Headphones, soon: true },
-  { to: '/app/speaking', label: 'Speaking', icon: Mic, soon: true },
+  { to: '/app/speaking', label: 'Speaking', icon: Mic },
   { to: '/app/settings', label: 'Settings', icon: Settings },
 ]
 const PHONE_BAR = NAV.slice(0, 4)

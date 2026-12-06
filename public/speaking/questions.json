@@ -1,0 +1,13 @@
+{
+ "part1": [
+  {"topic":"Work or study","questions":["Do you work or are you a student?","What do you like most about your studies or job?","Would you like to change your job or subject in the future?"]},
+  {"topic":"Hometown","questions":["Where is your hometown?","What do you like about living there?","Has your hometown changed much in recent years?"]},
+  {"topic":"Free time","questions":["What do you usually do in your free time?","Do you prefer spending free time alone or with others?","Is there a hobby you would like to try in the future?"]},
+  {"topic":"Food","questions":["What is your favourite food?","Do you often cook at home?","Is there any food you didn't like as a child but enjoy now?"]}
+ ],
+ "part2": [
+  {"cue":"Describe a person who has had an important influence on your life.","points":["who this person is","how you know them","what they have done for you","and explain why they have been so important to you"],"part3":["What qualities make someone a good role model?","Do you think famous people have a responsibility to be good role models?","How has the influence of family on young people changed in recent years?"]},
+  {"cue":"Describe a place you visited that you would like to go back to.","points":["where it is","when you went there","what you did there","and explain why you would like to return"],"part3":["Why do people enjoy travelling to new places?","What are the effects of tourism on local communities?","Do you think people will travel more or less in the future?"]},
+  {"cue":"Describe a skill you learned that you think is useful.","points":["what the skill is","when and how you learned it","how often you use it","and explain why you think it is useful"],"part3":["What skills are most important for young people today?","Should schools teach practical skills such as cooking or managing money?","Is it better to learn a skill from a teacher or by yourself online?"]}
+ ]
+}

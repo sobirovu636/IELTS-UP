@@ -101,7 +101,7 @@ function essayReply(b: ChatBody): string {
 }
 
 export async function demoStream(path: string, body: ChatBody, onText: (t: string) => void, signal?: AbortSignal) {
-  const text = path === '/api/essay' ? essayReply(body) : tutorReply(body)
+  const text = path === '/api/essay' ? essayReply(body) : path === '/api/speaking' ? speakingReply(body as { transcript?: string; seconds?: number }) : tutorReply(body)
   await new Promise((r) => setTimeout(r, 500))
   const parts = text.match(/\S+\s*/g) || []
   for (const p of parts) {
@@ -109,4 +109,10 @@ export async function demoStream(path: string, body: ChatBody, onText: (t: strin
     onText(p)
     await new Promise((r) => setTimeout(r, 18))
   }
+}
+
+function speakingReply(b: { transcript?: string; seconds?: number }): string {
+  const words = String(b.transcript || '').trim().split(/\s+/).filter(Boolean).length
+  const wpm = b.seconds ? Math.round((words / b.seconds) * 60) : 0
+  return `## Demo feedback\n\nIn the live app, IELTS Up scores your answer against the IELTS Speaking criteria and gives you a band-8 model answer.\n\n- **Words:** ${words}\n- **Speed:** about ${wpm} words per minute${wpm && wpm < 90 ? ' (a little slow: aim for 110–150)' : ''}\n- **Tip:** extend your answers with a reason and an example: *“I think…, because… For example,…”*`
 }
