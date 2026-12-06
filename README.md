@@ -24,6 +24,10 @@ For live reload, run `npm run server` (API on :3000) and `npm run dev` (Vite on 
 | `npm run check` | Validate the question bank (answers, verbatim evidence, word limits) |
 | `node scripts/seed-bank.mjs` | Rebuild `public/bank/reading.json` from `scripts/bank-source.mjs` |
 
+## Demo build (no server)
+
+`VITE_DEMO=1 npx vite build --outDir dist-demo` builds a static version where the API runs in the browser (localStorage) and the tutor gives scripted answers. Useful for sharing a preview before the app is deployed.
+
 ## Deploy on Render
 
 1. Render → New → Blueprint → pick this repo (uses `render.yaml`).

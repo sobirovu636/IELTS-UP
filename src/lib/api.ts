@@ -1,3 +1,6 @@
+import { demoApi, demoStream } from './demo'
+export const DEMO = import.meta.env.VITE_DEMO === '1'
+
 const TOKEN_KEY = 'ieltsup.token'
 export const getToken = () => localStorage.getItem(TOKEN_KEY)
 export const setToken = (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY))
@@ -14,6 +17,14 @@ export class ApiError extends Error {
 
 export async function api<T = unknown>(path: string, opts: { method?: string; body?: unknown; signal?: AbortSignal } = {}): Promise<T> {
   const t = getToken()
+  if (DEMO) {
+    try {
+      return (await demoApi(path, opts.method || (opts.body ? 'POST' : 'GET'), opts.body as Record<string, unknown>, t)) as T
+    } catch (e) {
+      const err = e as Error & { status: number; body: unknown }
+      throw new ApiError(err.status, err.message, err.body)
+    }
+  }
   const res = await fetch(path, {
     method: opts.method || (opts.body ? 'POST' : 'GET'),
     signal: opts.signal,
@@ -27,6 +38,7 @@ export async function api<T = unknown>(path: string, opts: { method?: string; bo
 
 // Streams a text/plain response, calling onText with each chunk.
 export async function streamText(path: string, body: unknown, onText: (t: string) => void, signal?: AbortSignal) {
+  if (DEMO) return demoStream(path, body as Parameters<typeof demoStream>[1], onText, signal)
   const t = getToken()
   const res = await fetch(path, {
     method: 'POST',

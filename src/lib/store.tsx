@@ -2,7 +2,7 @@
 // PUT 4 s after the last change and on pagehide. Server copy wins on 409.
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { BRAND } from '../../shared/brand.js'
-import { api, ApiError, getToken } from './api'
+import { api, ApiError, DEMO, getToken } from './api'
 import type { Progress } from './types'
 
 const empty = (): Progress => ({ answers: {}, saved: [], days: [], attempts: [], chat: [], minutes: {} })
@@ -99,7 +99,7 @@ export function StoreProvider({ email, children }: { email: string; children: Re
 
   useEffect(() => {
     const onHide = () => {
-      if (!ref.current.dirty) return
+      if (!ref.current.dirty || DEMO) return
       fetch('/api/progress', {
         method: 'POST',
         keepalive: true,

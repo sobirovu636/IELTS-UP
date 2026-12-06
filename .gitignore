@@ -3,3 +3,4 @@ dist
 server/data/kv
 .env
 *.local
+dist-demo

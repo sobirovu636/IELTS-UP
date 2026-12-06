@@ -1,4 +1,7 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router'
+import { DEMO } from './lib/api'
+
+const Router = DEMO ? HashRouter : BrowserRouter
 import { AuthProvider, useAuth } from './lib/auth'
 import Landing from './landing/Landing'
 import AuthPage from './auth/AuthPage'
@@ -28,7 +31,12 @@ function GuestOnly({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      {DEMO && (
+        <div className="bg-zest text-plum text-xs font-semibold text-center px-3 py-1.5">
+          Demo version: your account and progress stay in this browser, and the AI tutor gives sample answers.
+        </div>
+      )}
+      <Router>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/signin" element={<GuestOnly><AuthPage mode="signin" /></GuestOnly>} />
@@ -48,7 +56,7 @@ export default function App() {
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </BrowserRouter>
+      </Router>
     </AuthProvider>
   )
 }
