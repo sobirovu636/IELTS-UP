@@ -9,7 +9,8 @@ import { useBank } from '../../lib/bank'
 export function useBands() {
   const { progress } = useStore()
   const recs = Object.values(progress.answers)
-  const reading = practiceBand(recs.filter((r) => r.correct).length, recs.length)
+  const lastMock = [...progress.attempts].reverse().find((a) => a.skill === 'reading')
+  const reading = lastMock ? lastMock.band : practiceBand(recs.filter((r) => r.correct).length, recs.length)
   const writingAttempts = progress.attempts.filter((a) => a.skill === 'writing').slice(-3)
   const writing = writingAttempts.length ? roundBand(writingAttempts.reduce((s, a) => s + a.band, 0) / writingAttempts.length) : null
   const known = [reading, writing].filter((b): b is number => b != null)

@@ -15,6 +15,8 @@ import Mistakes from './app/pages/Mistakes'
 import Writing from './app/pages/Writing'
 import Settings from './app/pages/Settings'
 import Soon from './app/pages/Soon'
+import Tests from './app/tests/Tests'
+import ReadingTest from './app/tests/ReadingTest'
 import { UpMark } from './app/components/Gauge'
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -50,7 +52,8 @@ export default function App() {
             <Route path="writing" element={<Writing />} />
             <Route path="mistakes" element={<Mistakes />} />
             <Route path="settings" element={<Settings />} />
-            <Route path="tests" element={<Soon title="Mock tests" text="Full Reading mocks: 3 passages, 40 questions, 60 minutes, split screen and a bottom navigator, just like the computer-delivered test." />} />
+            <Route path="tests" element={<Tests />} />
+            <Route path="tests/reading/run" element={<ReadingTest />} />
             <Route path="listening" element={<Soon title="Listening" text="Play-once recordings with exam timing, a preview and two-minute review." />} />
             <Route path="speaking" element={<Soon title="Speaking Lab" text="Shadow native speakers line by line, record yourself and compare. Speaking scoring comes next." />} />
           </Route>

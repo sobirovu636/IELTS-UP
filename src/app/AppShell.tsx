@@ -12,7 +12,7 @@ const NAV = [
   { to: '/app/tutor', label: 'Tutor', icon: Bot },
   { to: '/app/writing', label: 'Writing', icon: PenLine },
   { to: '/app/mistakes', label: 'Mistakes', icon: TriangleAlert },
-  { to: '/app/tests', label: 'Tests', icon: Timer, soon: true },
+  { to: '/app/tests', label: 'Tests', icon: Timer },
   { to: '/app/listening', label: 'Listening', icon: Headphones, soon: true },
   { to: '/app/speaking', label: 'Speaking', icon: Mic, soon: true },
   { to: '/app/settings', label: 'Settings', icon: Settings },
@@ -24,7 +24,7 @@ function Shell() {
   const { ready } = useStore()
   const [more, setMore] = useState(false)
   const loc = useLocation()
-  const fullBleed = /\/app\/practice\/run/.test(loc.pathname)
+  const fullBleed = /\/app\/(practice|tests\/\w+)\/run/.test(loc.pathname)
 
   if (!ready)
     return (
@@ -33,6 +33,7 @@ function Shell() {
       </div>
     )
   if (!user?.profile) return <Navigate to="/app/welcome" replace />
+  if (fullBleed) return <Outlet />
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[240px_minmax(0,1fr)]">
