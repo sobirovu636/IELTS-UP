@@ -92,7 +92,7 @@ export default function CppDemo() {
   // Answer checker
   const [type, setType] = useState(4)
   const [accepted, setAccepted] = useState('library')
-  const [limit, setLimit] = useState(1)
+  const [limit, setLimit] = useState(2)
   const [given, setGiven] = useState('  The Library. ')
   const answer = useMemo(() => {
     if (!ready) return null
