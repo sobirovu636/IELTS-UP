@@ -24,4 +24,11 @@ EXPORT(is_correct) int is_correct(int type, int givenOff, int givenLen, int ansO
 EXPORT(raw_to_band) double raw_to_band(int raw, int table) { return ielts::rawToBand(raw, table); }
 EXPORT(round_band) double round_band(double avg) { return ielts::roundBand(avg); }
 EXPORT(writing_band) double writing_band(double t1, double t2) { return ielts::writingBand(t1, t2); }
-EXPORT(engine_version) int engine_version() { return 2; }
+EXPORT(overall_band) double overall_band(double l, double r, double w, double s) { return ielts::overallBand(l, r, w, s); }
+
+// Writes the normalised answer at outOff and returns its length (used by the live demo page).
+EXPORT(normalize_answer) int normalize_answer(int off, int len, int outOff) {
+  return ielts::normalizeAnswer(g_scratch + off, len, g_scratch + outOff);
+}
+
+EXPORT(engine_version) int engine_version() { return 3; }

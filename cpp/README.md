@@ -8,6 +8,13 @@ There are two C++ parts, and they share the same scoring code:
 | **IELTS Up Trainer** | Console program: reading quizzes, band calculator, word counter, progress history, study plan | `cpp/trainer/` |
 | **Website engine** | `scoring.hpp` compiled to WebAssembly; the live website uses it to mark every test | `cpp/scoring.cpp` → `public/wasm/scoring.wasm` |
 
+## Live demo in the browser
+
+Open **https://ielts-up.onrender.com/cpp** (no sign-in needed). It runs the C++ engine live: check answers,
+move the band sliders, or type an essay, and the C++ function that ran is shown beside it with line numbers,
+plus a log of each call into C++ and how long it took. "Whole file" shows all of `scoring.hpp`.
+The page isn't linked from the app, so only people with the address see it.
+
 ## Build and run the Trainer
 
 You need any C++17 compiler (g++, clang++, or Visual Studio / Code::Blocks on Windows).

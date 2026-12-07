@@ -19,6 +19,7 @@ import ReadingTest from './app/tests/ReadingTest'
 import ListeningTest from './app/tests/ListeningTest'
 import WritingTest from './app/tests/WritingTest'
 import FullTest from './app/tests/FullTest'
+import CppDemo from './pages/CppDemo'
 import Speaking from './app/pages/Speaking'
 import { UpMark } from './app/components/Gauge'
 
@@ -44,6 +45,7 @@ export default function App() {
       <Router>
         <Routes>
           <Route path="/" element={<Landing />} />
+          <Route path="/cpp" element={<CppDemo />} />
           <Route path="/signin" element={<GuestOnly><AuthPage mode="signin" /></GuestOnly>} />
           <Route path="/signup" element={<GuestOnly><AuthPage mode="signup" /></GuestOnly>} />
           <Route path="/app/welcome" element={<RequireAuth><Onboarding /></RequireAuth>} />
