@@ -4,7 +4,7 @@ import { ArrowRight, Clock, Loader2, RotateCcw, X } from 'lucide-react'
 import { streamText } from '../../lib/api'
 import { Markdown } from '../../lib/md'
 import { markActive, today, useStore } from '../../lib/store'
-import { fmtBand, roundBand, wordCount } from '../../lib/ielts'
+import { fmtBand, wordCount, writingBand } from '../../lib/ielts'
 import { setFullBand } from '../../lib/fulltest'
 import { BarChart, chartText, type ChartData } from '../components/BarChart'
 
@@ -86,7 +86,7 @@ export default function WritingTest() {
     }
     const t1 = res[1]?.band, t2 = res[2]?.band
     // Task 2 counts twice as much as Task 1.
-    const band = t1 != null && t2 != null ? roundBand((t1 + 2 * t2) / 3) : null
+    const band = t1 != null && t2 != null ? writingBand(t1, t2) : null
     if (band != null) {
       if (full) setFullBand('writing', band)
       update((p) => markActive({
@@ -103,7 +103,7 @@ export default function WritingTest() {
   // ---------- Marking / results ----------
   if (stage !== 'writing') {
     const t1 = marks[1]?.band, t2 = marks[2]?.band
-    const band = t1 != null && t2 != null ? roundBand((t1 + 2 * t2) / 3) : null
+    const band = t1 != null && t2 != null ? writingBand(t1, t2) : null
     const m = marks[view]
     return (
       <div className="min-h-dvh bg-bg">

@@ -9,7 +9,9 @@
     "build": "tsc -b && vite build",
     "start": "node server/index.js",
     "check": "node scripts/check-bank.mjs",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "build:wasm": "clang++ --target=wasm32 -O2 -std=c++17 -nostdlib -fno-exceptions -fno-rtti -ffreestanding -Wall -Wextra -Wl,--no-entry -Wl,--strip-all -o public/wasm/scoring.wasm cpp/scoring.cpp",
+    "test:wasm": "node scripts/test-wasm.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { LogOut } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Cpu, LogOut } from 'lucide-react'
+import { engineReady, onEngine } from '../../lib/engine'
 import { useAuth } from '../../lib/auth'
 import { applyTheme, type Theme } from '../../lib/theme'
 import { PageHeader } from '../AppShell'
@@ -62,6 +63,7 @@ export default function Settings() {
         </div>
         <button className="btn-line text-bad shrink-0" onClick={logout}><LogOut className="size-4" /> Sign out</button>
       </div>
+      <EngineStatus />
     </div>
   )
 }
@@ -74,6 +76,20 @@ function Seg({ label, value, onChange, options }: { label: string; value: string
         {options.map(([v, l]) => (
           <button key={v} onClick={() => onChange(v)} aria-pressed={value === v} className={`chip py-2 px-3.5 text-sm ${value === v ? 'bg-ultraviolet text-white' : 'bg-surface-2 text-ink hover:bg-brand-soft'}`}>{l}</button>
         ))}
+      </div>
+    </div>
+  )
+}
+
+function EngineStatus() {
+  const [ready, setReady] = useState(engineReady())
+  useEffect(() => onEngine(() => setReady(true)), [])
+  return (
+    <div className="panel p-5 mt-4 flex items-center gap-3">
+      <span className={`size-10 rounded-xl grid place-items-center shrink-0 ${ready ? 'bg-good-soft text-good' : 'bg-surface-2 text-muted'}`}><Cpu className="size-5" /></span>
+      <div className="min-w-0">
+        <div className="font-semibold">Scoring engine: {ready ? 'C++ (WebAssembly)' : 'TypeScript'}</div>
+        <div className="text-sm text-muted">{ready ? 'Answers, bands and word counts are worked out by C++ code running in your browser.' : 'The C++ engine has not loaded, so the built-in TypeScript scoring is used.'}</div>
       </div>
     </div>
   )

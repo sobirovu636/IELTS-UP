@@ -70,3 +70,17 @@ Built: landing, auth, onboarding, dashboard with band gauge, Reading bank (18 or
 Next: full Reading mock tests, more questions (200+ target), Listening, Speaking Lab, tutor memory.
 
 IELTS is a registered trademark of the British Council, IDP IELTS and Cambridge University Press & Assessment. This project is not affiliated with or endorsed by them.
+
+## C++ scoring engine
+
+Answer checking, band tables, IELTS band rounding and word counts are written in C++
+(`cpp/scoring.cpp`) and compiled to WebAssembly (`public/wasm/scoring.wasm`, about 4 KB).
+The browser loads it at startup; `src/lib/engine.ts` is the bridge, and the TypeScript in
+`src/lib/ielts.ts` is used as a fallback and as the reference.
+
+```bash
+npm run build:wasm   # needs clang++ with the wasm32 target (no Emscripten needed)
+npm run test:wasm    # checks the C++ engine against the reference rules on every question
+```
+
+The compiled `.wasm` is committed, so the Render build does not need a C++ compiler.
