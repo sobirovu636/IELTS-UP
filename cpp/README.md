@@ -59,13 +59,6 @@ student's results in a file, and turns the gaps to their target band into a week
 5. **Save**: write the student's history to `progress_<name>.txt` after every action; load it next time.
 6. **Plan**: compare each skill's latest band with the target and suggest hours per week, weakest skill first.
 
-## Suggested split for a group
-
-- Member 1: `quiz.cpp` (file input, quiz, marking) and the question file
-- Member 2: `student.cpp` (class, 2D history, saving and loading)
-- Member 3: `tools.cpp` (calculator, word counter, study plan) and `main.cpp`
-- Everyone: `tests.cpp` results go in the report's testing section
-
 ## Updating the questions
 
 `data/questions.txt` is generated from the website's question bank: `node scripts/export-cpp-data.mjs`.
