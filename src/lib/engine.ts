@@ -16,7 +16,6 @@ interface Exports {
 }
 
 let ex: Exports | null = null
-export let engineInfo = { bytes: 0, ms: 0 }
 const enc = new TextEncoder()
 const listeners = new Set<() => void>()
 
@@ -26,11 +25,8 @@ export const onEngine = (f: () => void) => (listeners.add(f), () => void listene
 export async function loadEngine() {
   if (ex || typeof WebAssembly === 'undefined') return
   try {
-    const t0 = performance.now()
     const res = await fetch(`${import.meta.env.BASE_URL}wasm/scoring.wasm`)
-    const buf = await res.arrayBuffer()
-    const { instance } = await WebAssembly.instantiate(buf, {})
-    engineInfo = { bytes: buf.byteLength, ms: performance.now() - t0 }
+    const { instance } = await WebAssembly.instantiate(await res.arrayBuffer(), {})
     ex = instance.exports as unknown as Exports
     listeners.forEach((f) => f())
   } catch (err) {
