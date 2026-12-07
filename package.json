@@ -11,7 +11,8 @@
     "check": "node scripts/check-bank.mjs",
     "lint": "oxlint",
     "build:wasm": "clang++ --target=wasm32 -O2 -std=c++17 -nostdlib -fno-exceptions -fno-rtti -ffreestanding -Wall -Wextra -Wl,--no-entry -Wl,--strip-all -o public/wasm/scoring.wasm cpp/scoring.cpp",
-    "test:wasm": "node scripts/test-wasm.mjs"
+    "test:wasm": "node scripts/test-wasm.mjs",
+    "test:cpp": "make -C cpp/trainer test"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

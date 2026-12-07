@@ -4,3 +4,7 @@ server/data/kv
 .env
 *.local
 dist-demo
+cpp/trainer/trainer
+cpp/trainer/tests
+cpp/trainer/*.exe
+cpp/trainer/progress_*.txt

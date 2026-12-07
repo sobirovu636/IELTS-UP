@@ -73,6 +73,8 @@ IELTS is a registered trademark of the British Council, IDP IELTS and Cambridge 
 
 ## C++ scoring engine
 
+See [cpp/README.md](cpp/README.md) for the console Trainer program and how each part maps to the C++ course topics.
+
 Answer checking, band tables, IELTS band rounding and word counts are written in C++
 (`cpp/scoring.cpp`) and compiled to WebAssembly (`public/wasm/scoring.wasm`, about 4 KB).
 The browser loads it at startup; `src/lib/engine.ts` is the bridge, and the TypeScript in
