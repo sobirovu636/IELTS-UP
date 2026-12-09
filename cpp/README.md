@@ -103,4 +103,4 @@ You can also add questions by hand in the same `key=value` format, ending each o
 Parts of this code were written with help from an AI assistant (Claude, by Anthropic).
 I reviewed, tested and can explain every part of it. Each source file says so in its header comment.
 
-Author: Ulugbek Sobirov (individual project), Computer Programming 4-CPR-10-386, Central Asian University, Fall 2026-2027.
+Author: Ulugbek Sobirov(ID 260137) (individual project), Computer Programming 4-CPR-10-386, Central Asian University, Fall 2026-2027.
