@@ -25,6 +25,40 @@ Run it from the `cpp/trainer` folder so it finds `data/questions.txt`.
 On Windows without `make`: create a project with the four `.cpp` files
 (`main.cpp`, `quiz.cpp`, `student.cpp`, `tools.cpp`) and set the working directory to `cpp/trainer`.
 
+## Sample session
+
+Input typed by the user is shown after each prompt.
+
+```
+What is your name? Ulugbek
+Academic or General Training? (a/g): a
+What band do you need? (for example 6.5): 7
+Choose an option: 9
+Please enter a number from 0 to 7.        <- invalid input is rejected
+Choose an option: 1
+How many questions? (1-10): 2
+> Caravans usually travelled during the hottest part of the day.
+Your answer:   false
+Correct!
+...
+Choose an option: 3
+Listening raw score (0-40): 30
+Reading raw score (0-40): 28
+Writing Task 1 band: 6
+Writing Task 2 band: 6.5
+Speaking band: 6
+OVERALL: 6.5  (competent user)
+```
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Compiling and running the tests](docs/screenshots/compile.png) | ![Main menu and invalid input](docs/screenshots/menu.png) |
+| ![Reading quiz question](docs/screenshots/quiz.png) | ![Quiz results](docs/screenshots/results.png) |
+| ![Band calculator](docs/screenshots/calculator.png) | ![Word counter](docs/screenshots/wordcount.png) |
+| ![Progress history](docs/screenshots/progress.png) | ![Study plan](docs/screenshots/plan.png) |
+
 ## The problem it solves
 
 IELTS students rarely know their real band or what to practise next. The Trainer marks
@@ -63,3 +97,10 @@ student's results in a file, and turns the gaps to their target band into a week
 
 `data/questions.txt` is generated from the website's question bank: `node scripts/export-cpp-data.mjs`.
 You can also add questions by hand in the same `key=value` format, ending each one with `end`.
+
+## Acknowledgement
+
+Parts of this code were written with help from an AI assistant (Claude, by Anthropic).
+I reviewed, tested and can explain every part of it. Each source file says so in its header comment.
+
+Author: Ulugbek Sobirov (individual project), Computer Programming 4-CPR-10-386, Central Asian University, Fall 2026-2027.

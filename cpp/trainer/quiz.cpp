@@ -1,4 +1,6 @@
 // quiz.cpp — loads the question bank from a text file and runs a reading quiz.
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #include <cstdlib>
 #include <fstream>

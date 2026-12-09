@@ -1,4 +1,6 @@
 // tools.cpp — input helpers, the band calculator, the essay word counter and the study plan.
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #include <iomanip>
 #include <iostream>

@@ -5,6 +5,8 @@
 // It uses no standard library on purpose, so it can run inside a web browser.
 // Everything here is plain C++: constants, arrays, loops, functions,
 // pointers, C-style strings and a struct.
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #ifndef IELTS_SCORING_HPP
 #define IELTS_SCORING_HPP

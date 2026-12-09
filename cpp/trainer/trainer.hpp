@@ -4,6 +4,8 @@
 //   quiz.cpp     question bank (file input) and the reading quiz
 //   student.cpp  the Student class: progress history and saving to a file
 //   tools.cpp    band calculator, word counter, study plan, text helpers
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #ifndef TRAINER_HPP
 #define TRAINER_HPP

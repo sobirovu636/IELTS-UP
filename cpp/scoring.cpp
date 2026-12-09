@@ -3,6 +3,8 @@
 //
 // JavaScript writes UTF-8 text into a shared buffer (scratch_ptr) and then
 // calls these functions with offsets and lengths into that buffer.
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #include "scoring.hpp"
 

@@ -1,5 +1,7 @@
 // student.cpp — the Student class: stores band history in a 2D array and
 // saves/loads it with ofstream/ifstream (Weeks 10, 12 and 14).
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #include <fstream>
 #include <iomanip>

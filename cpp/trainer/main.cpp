@@ -7,6 +7,8 @@
 //
 // Build:  make            (or: g++ -std=c++17 -Wall -o trainer main.cpp quiz.cpp student.cpp tools.cpp)
 // Run:    ./trainer
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #include <cstdlib>
 #include <ctime>

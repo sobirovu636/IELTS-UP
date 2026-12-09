@@ -1,5 +1,7 @@
 // tests.cpp — automatic tests for IELTS Up Trainer. Run with:  make test
 // Each line shows the test, what we expected, what we got, and PASS or FAIL.
+// Acknowledgement: written with help from an AI assistant (Claude, by Anthropic),
+// then reviewed, tested and explained by Ulugbek Sobirov.
 
 #include <cstdio>
 #include <iomanip>

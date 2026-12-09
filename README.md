@@ -1,5 +1,9 @@
 # IELTS Up
 
+> **Computer Programming course project (C++):** the console program **IELTS Up Trainer** and the C++ scoring engine are in [`cpp/`](cpp/README.md).
+> Build: `cd cpp/trainer && make && ./trainer` · Tests: `make test` (38 tests).
+> Author: Ulugbek Sobirov (individual project).
+
 IELTS preparation with an AI tutor. Reading practice by question type (every answer proven by a quote from the passage), an AI tutor that sees the question you're on, an essay checker for Writing Task 1 and 2, and honest band estimates.
 
 **Stack:** React 19 + Vite + TypeScript + Tailwind CSS v4 · Express 5 · Postgres (Neon) via a tiny kv layer · Gemini with a fallback chain (Groq, NVIDIA, Mistral, OpenRouter, SambaNova, Cloudflare).
