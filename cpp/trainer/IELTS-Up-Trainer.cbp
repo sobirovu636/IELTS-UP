@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="IELTS-Up-Trainer" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Trainer">
+				<Option output="bin/IELTS-Up-Trainer" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="." />
+				<Option object_output="obj/Trainer/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-static" />
+				</Linker>
+			</Target>
+			<Target title="Tests">
+				<Option output="bin/IELTS-Up-Tests" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="." />
+				<Option object_output="obj/Tests/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Linker>
+					<Add option="-static" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-std=c++17" />
+			<Add option="-Wall" />
+			<Add option="-Wextra" />
+			<Add directory=".." />
+		</Compiler>
+		<Unit filename="../scoring.hpp" />
+		<Unit filename="main.cpp">
+			<Option target="Trainer" />
+		</Unit>
+		<Unit filename="quiz.cpp" />
+		<Unit filename="student.cpp" />
+		<Unit filename="tests.cpp">
+			<Option target="Tests" />
+		</Unit>
+		<Unit filename="tools.cpp" />
+		<Unit filename="trainer.hpp" />
+		<Unit filename="data/questions.txt">
+			<Option compile="0" />
+			<Option link="0" />
+		</Unit>
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>
